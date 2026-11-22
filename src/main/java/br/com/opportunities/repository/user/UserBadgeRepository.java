@@ -1,5 +1,6 @@
 package br.com.opportunities.repository.user;
 
+import java.util.List;
 import java.util.UUID;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -26,4 +27,6 @@ public interface UserBadgeRepository
             @Param("badgeId") String badgeId,
             @Param("subject") String subject
     );
+
+    List<UserBadge> findByUserId_Id(UUID userId);
 }
