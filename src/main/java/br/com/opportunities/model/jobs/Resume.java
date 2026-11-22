@@ -3,14 +3,10 @@ package br.com.opportunities.model.jobs;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
+import br.com.opportunities.model.user.User;
+import jakarta.persistence.*;
 import org.hibernate.annotations.UpdateTimestamp;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -25,13 +21,13 @@ import lombok.Setter;
 @AllArgsConstructor
 @Builder
 public class Resume {
-
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID id;
 
-    @Column(name = "user_id", nullable = false, unique = true)
-    private UUID userId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user_id;
 
     @Column(name = "contact_name")
     private String contactName;

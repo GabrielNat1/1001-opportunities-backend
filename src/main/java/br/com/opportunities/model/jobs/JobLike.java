@@ -1,5 +1,6 @@
 package br.com.opportunities.model.jobs;
 
+import br.com.opportunities.model.user.User;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -19,8 +20,9 @@ public class JobLike {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private UUID id;
 
-    @Column(name = "user_id")
-    private UUID userId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private User user_id;
 
     @Column(name = "job_link")
     private String jobLink;
