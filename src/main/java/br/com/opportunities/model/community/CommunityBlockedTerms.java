@@ -1,9 +1,6 @@
 package br.com.opportunities.model.community;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
@@ -17,6 +14,7 @@ import java.time.OffsetDateTime;
 @AllArgsConstructor
 @Builder
 public class CommunityBlockedTerms {
+    @PrimaryKeyJoinColumn
     @Column(name = "term")
     private String term;
 

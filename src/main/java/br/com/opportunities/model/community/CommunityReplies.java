@@ -1,5 +1,6 @@
 package br.com.opportunities.model.community;
 
+import br.com.opportunities.model.user.User;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -23,8 +24,9 @@ public class CommunityReplies {
     @Column(name = "topic_id")
     private Long topicId;
 
-    @Column(name = "author_id")
-    private Long authorId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "author_id", nullable = false)
+    private User authorId;
 
     @Column(name = "author_name")
     private String authorName;
@@ -45,5 +47,4 @@ public class CommunityReplies {
 
     @Column(name = "author_avatar_url")
     private String authorAvatarUrl;
-
 }
