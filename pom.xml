@@ -5,14 +5,14 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.1.2</version> <!-- Ajustado para uma versão estável válida -->
+		<version>4.1.2</version>
 		<relativePath/>
 	</parent>
-	<groupId>br.com.milumoportunidades</groupId> <!-- Corrigido para incluir a org -->
+	<groupId>br.com.milumoportunidades</groupId>
 	<artifactId>opportunities</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>opportunities</name>
-	<description>API para 1001 Oportunidades</description>
+	<description>API for 1001 opportunities</description>
 
 	<properties>
 		<java.version>17</java.version>
@@ -58,8 +58,9 @@
 		</dependency>
 
 		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-data-jpa</artifactId>
+			<groupId>com.bucket4j</groupId>
+			<artifactId>bucket4j-core</artifactId>
+			<version>8.10.1</version>
 		</dependency>
 
 		<dependency>
