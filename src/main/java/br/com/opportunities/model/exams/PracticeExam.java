@@ -26,7 +26,6 @@ import lombok.Setter;
 @AllArgsConstructor
 @Builder
 public class PracticeExam {
-
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID id;

@@ -30,7 +30,6 @@ import tools.jackson.databind.JsonNode;
 @AllArgsConstructor
 @Builder
 public class QuestionBank {
-
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID id;

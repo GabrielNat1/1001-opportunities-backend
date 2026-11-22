@@ -3,19 +3,14 @@ package br.com.opportunities.model.exams;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
+import br.com.opportunities.model.user.User;
+import jakarta.persistence.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 import org.hibernate.type.SqlTypes;
 
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import jakarta.persistence.UniqueConstraint;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -39,13 +34,13 @@ import tools.jackson.databind.JsonNode;
 @AllArgsConstructor
 @Builder
 public class PracticeQuestion {
-
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID id;
 
-    @Column(name = "exam_id", nullable = false)
-    private UUID examId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "exam_id")
+    private PracticeExam examID;
 
     @Column(name = "order_index", nullable = false)
     private Integer orderIndex;
